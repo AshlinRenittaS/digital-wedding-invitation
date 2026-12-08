@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import InvitationOpening from "./components/InvitationOpening";
+import SiteNav from "./components/SiteNav";
 import Home from "./components/Home";
 import ScratchDate from "./components/ScratchDate";
 import Countdown from "./components/Countdown";
@@ -13,24 +14,12 @@ function App() {
 
   return (
     <main>
-
       {!invitationOpened ? (
-        <InvitationOpening
-          onOpen={() => setInvitationOpened(true)}
-        />
+        <InvitationOpening onOpen={() => setInvitationOpened(true)} />
       ) : (
         <>
-          <nav className="site-nav">
-            <a href="#home" className="nav-logo">M <span>&</span> A</a>
-
-            <div className="nav-links">
-              <a href="#home">Home</a>
-              <a href="#scratch-date">Our Date</a>
-              <a href="#countdown">Countdown</a>
-              <a href="#events">Events</a>
-              <a href="#location">Location</a>
-            </div>
-          </nav>
+          {/* the one and only navigation bar (fixed on top) */}
+          <SiteNav /* musicSrc="/music/wedding.mp3" */ />
 
           <Home />
           <ScratchDate />
@@ -44,7 +33,6 @@ function App() {
           <FinalPage />
         </>
       )}
-
     </main>
   );
 }

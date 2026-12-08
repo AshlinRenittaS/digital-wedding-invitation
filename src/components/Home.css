@@ -1,0 +1,224 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:wght@400;500&display=swap");
+
+/* ---------- colour palette (same warm peach / brown-gold as the design) ---------- */
+html { scroll-behavior: smooth; }
+
+.home-section {
+  --bg-1: #fff6ee;
+  --bg-2: #fbe6d6;
+  --bg-3: #f6d3bc;
+  --brown: #8a4a1f;
+  --brown-dark: #6f3a16;
+  --gold: #b8742f;
+  --gold-light: #d9a15a;
+  --card: rgba(255, 255, 255, 0.58);
+  --card-border: rgba(236, 200, 170, 0.85);
+
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(5.5rem, 13vh, 8rem) 1rem clamp(4.5rem, 10vh, 6rem);
+  box-sizing: border-box;
+  color: var(--brown);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  /* clean artwork (flowers + frame + ring, NO text). Gradient = fallback */
+  background:
+    url("/images/home-bg.jpeg") center / cover no-repeat,
+    radial-gradient(circle at 50% 42%, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
+}
+
+/* laptop / desktop artwork */
+@media (min-width: 768px) and (orientation: landscape) {
+  .home-section {
+    background:
+      url("/images/home-bg-desktop.png") center / cover no-repeat,
+      radial-gradient(circle at 50% 42%, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
+  }
+}
+
+/* ---------- content ---------- */
+.home-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 620px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: rise 0.9s ease both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+.small-heading {
+  margin: 0 0 0.4rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(0.72rem, 2.6vw, 1.05rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brown);
+}
+
+.couple-names {
+  margin: 0;
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: clamp(3.4rem, 15vw, 6.6rem);
+  line-height: 1.1;
+  background: linear-gradient(180deg, #a9561f 0%, #8a4a1f 55%, #b7783a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 2px rgba(120, 70, 30, 0.15));
+}
+.couple-names span {
+  font-size: 0.8em;
+  padding: 0 0.04em;
+}
+
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  width: min(70%, 320px);
+  margin: 0.2rem 0 0.9rem;
+  color: var(--gold);
+}
+.gold-divider i {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-light));
+}
+.gold-divider i:last-child {
+  background: linear-gradient(270deg, transparent, var(--gold-light));
+}
+.gold-divider b {
+  font-weight: 400;
+  font-size: clamp(1.4rem, 5vw, 1.9rem);
+  line-height: 1;
+}
+
+.home-subtitle {
+  margin: 0 0 1.4rem;
+  max-width: 28ch;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(0.95rem, 3.6vw, 1.35rem);
+  line-height: 1.45;
+  color: var(--brown-dark);
+}
+
+/* ---------- date + venue cards ---------- */
+.info-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.6rem, 2.5vw, 1.1rem);
+  width: 100%;
+  margin-bottom: 1.6rem;
+}
+.info-card {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 0.85rem);
+  padding: clamp(0.65rem, 2.6vw, 1rem) clamp(0.7rem, 3vw, 1.2rem);
+  text-align: left;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 10px 26px rgba(160, 100, 60, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.info-icon {
+  flex: none;
+  width: clamp(24px, 7vw, 34px);
+  aspect-ratio: 1;
+  color: var(--gold);
+}
+.info-icon svg { width: 100%; height: 100%; display: block; }
+.info-main {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(0.8rem, 3.1vw, 1.1rem);
+  line-height: 1.25;
+  color: var(--brown-dark);
+}
+.info-sub {
+  margin: 0.1rem 0 0;
+  font-size: clamp(0.78rem, 3vw, 1.05rem);
+  color: var(--brown);
+}
+
+/* ---------- button ---------- */
+.gold-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.6rem 0.55rem 1.5rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(0.9rem, 3.2vw, 1.1rem);
+  color: #fff8f0;
+  background: linear-gradient(135deg, #c98a43, #a8601f);
+  box-shadow: 0 10px 24px rgba(150, 90, 30, 0.35);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.gold-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(150, 90, 30, 0.42);
+}
+.gold-button-arrow {
+  width: 34px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  animation: bob 1.8s ease-in-out infinite;
+}
+.gold-button-arrow svg { width: 18px; height: 18px; }
+@keyframes bob {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(3px); }
+}
+
+/* ---------- phones: no navbar, so less top space ---------- */
+@media (max-width: 767px) {
+  .home-section {
+    padding-top: clamp(2rem, 8vh, 4rem);
+  }
+}
+
+/* ---------- very small phones ---------- */
+@media (max-width: 340px) {
+  .info-cards { grid-template-columns: 1fr; }
+}
+
+/* ---------- short landscape screens ---------- */
+@media (max-height: 560px) and (orientation: landscape) {
+  .home-section { padding-top: 5rem; padding-bottom: 2rem; }
+  .couple-names { font-size: clamp(2.8rem, 9vw, 4.4rem); }
+  .home-subtitle { margin-bottom: 0.8rem; }
+  .info-cards { margin-bottom: 1rem; }
+}
+
+/* ---------- large screens ---------- */
+@media (min-width: 1024px) {
+  .home-content { max-width: 680px; }
+  .info-card { padding: 1.1rem 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-button-arrow, .home-content { animation: none; }
+}
