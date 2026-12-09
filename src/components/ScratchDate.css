@@ -1,0 +1,361 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:wght@400;500&display=swap");
+
+/* Same warm peach background + brown/gold colours as the Home page.
+   No background image needed. */
+.scratch-section {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(3.5rem, 9vh, 6rem) 1rem;
+  box-sizing: border-box;
+  color: #8a4a1f;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  /* colours measured on the Home page:
+     light centre #feeddd, peach sides #f5dac3 -> #f2d1b7.
+     The top edge starts at the exact colours of the Home page bottom. */
+  background:
+    radial-gradient(ellipse 60% 30% at 50% 0%, #fdecdd 0%, rgba(253, 236, 221, 0) 100%),
+    linear-gradient(180deg, #fce1cc 0%, rgba(252, 225, 204, 0) 30%),
+    radial-gradient(ellipse 75% 70% at 50% 50%, #feeedf 0%, #fbe3d0 45%, #f5d8c0 80%, #f2d1b7 100%);
+}
+
+/* soft light + big ring (same feel as Home) */
+.scratch-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.2), transparent 36%),
+    radial-gradient(circle at 78% 78%, rgba(255, 255, 255, 0.16), transparent 40%);
+  pointer-events: none;
+}
+.scratch-section::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(120vw, 92vh, 820px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 0 0 14px rgba(255, 255, 255, 0.22),
+    inset 0 0 60px rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
+.scratch-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- headings ---------- */
+.scratch-section .small-heading {
+  margin: 0 0 0.5rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(0.72rem, 2.6vw, 1rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a4a1f;
+}
+.scratch-section .section-title {
+  margin: 0;
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 11vw, 4.6rem);
+  line-height: 1.15;
+  background: linear-gradient(180deg, #a9561f 0%, #8a4a1f 55%, #b7783a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.scratch-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  width: min(60%, 280px);
+  margin: 0.3rem 0 0.8rem;
+  color: #b8742f;
+}
+.scratch-divider i {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d9a15a);
+}
+.scratch-divider i:last-child {
+  background: linear-gradient(270deg, transparent, #d9a15a);
+}
+.scratch-divider b {
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.scratch-section .section-description {
+  margin: 0 0 1.6rem;
+  max-width: 30ch;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(0.95rem, 3.4vw, 1.25rem);
+  line-height: 1.5;
+  color: #6f3a16;
+}
+
+/* ---------- scratch card ---------- */
+.scratch-card {
+  position: relative;
+  width: min(92vw, 560px);
+  aspect-ratio: 600 / 260;
+  border-radius: 22px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(236, 200, 170, 0.9);
+  box-shadow:
+    0 18px 40px rgba(160, 100, 60, 0.22),
+    0 0 0 6px rgba(255, 255, 255, 0.35);
+}
+
+/* the hidden date */
+.scratch-reveal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.5rem;
+  background: linear-gradient(160deg, #fffaf4 0%, #fbe9da 100%);
+}
+.reveal-label {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(0.62rem, 2.4vw, 0.9rem);
+  letter-spacing: 0.2em;
+  color: #8a4a1f;
+}
+.reveal-date {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5rem;
+  line-height: 1;
+}
+.reveal-day {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(3.4rem, 15vw, 5.6rem);
+  font-weight: 400;
+  background: linear-gradient(180deg, #a9561f, #8a4a1f 60%, #b7783a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.reveal-month {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.1rem, 4.8vw, 1.8rem);
+  letter-spacing: 0.12em;
+  color: #6f3a16;
+}
+.reveal-note {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.85rem, 3.2vw, 1.15rem);
+  color: #b8742f;
+}
+.scratch-reveal.is-revealed .reveal-date {
+  animation: pop 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* gold layer */
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none; /* lets phones scratch without scrolling the page */
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity 0.7s ease;
+}
+.scratch-canvas.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scratch-instruction {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1rem, 4.2vw, 1.4rem);
+  letter-spacing: 0.06em;
+  color: #fff8ec;
+  text-shadow: 0 2px 6px rgba(111, 58, 22, 0.55);
+  animation: hint 2s ease-in-out infinite;
+  transition: opacity 0.4s ease;
+}
+.scratch-instruction.is-hidden {
+  opacity: 0;
+  animation: none;
+}
+@keyframes hint {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
+
+/* ---------- pop-up after scratching ---------- */
+.sd-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(90, 50, 20, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: sd-fade 0.35s ease both;
+}
+.sd-popup {
+  position: relative;
+  width: min(92vw, 420px);
+  padding: clamp(1.6rem, 6vw, 2.4rem) clamp(1.2rem, 5vw, 2rem);
+  text-align: center;
+  overflow: hidden;
+  border-radius: 26px;
+  color: #8a4a1f;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  background: linear-gradient(160deg, #fffaf4 0%, #fbe6d6 100%);
+  border: 1px solid rgba(236, 200, 170, 0.95);
+  box-shadow:
+    0 30px 70px rgba(90, 50, 20, 0.4),
+    0 0 0 8px rgba(255, 255, 255, 0.35);
+  animation: sd-pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+}
+.sd-popup * {
+  box-sizing: border-box;
+}
+.sd-popup-heart {
+  margin: 0;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: #b8742f;
+}
+.sd-popup-title {
+  margin: 0.3rem 0 0;
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 11vw, 3.4rem);
+  line-height: 1.15;
+  background: linear-gradient(180deg, #a9561f, #8a4a1f 60%, #b7783a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.sd-popup-names {
+  margin: 0.2rem 0 0.6rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(0.85rem, 3.4vw, 1rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6f3a16;
+}
+.sd-popup-date {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.2rem 0 0.8rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid rgba(217, 161, 90, 0.5);
+  border-bottom: 1px solid rgba(217, 161, 90, 0.5);
+}
+.sd-popup-day {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(3.2rem, 14vw, 4.6rem);
+  line-height: 1;
+  color: #a9561f;
+}
+.sd-popup-month {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.1rem, 4.6vw, 1.5rem);
+  letter-spacing: 0.12em;
+  color: #6f3a16;
+}
+.sd-popup-message {
+  margin: 0 auto 1.3rem;
+  max-width: 26ch;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(0.9rem, 3.5vw, 1.05rem);
+  line-height: 1.5;
+  color: #6f3a16;
+}
+.sd-popup-button {
+  padding: 0.7rem 1.8rem;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(0.9rem, 3.4vw, 1.05rem);
+  color: #fff8f0;
+  background: linear-gradient(135deg, #c98a43, #a8601f);
+  box-shadow: 0 10px 24px rgba(150, 90, 30, 0.35);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.sd-popup-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(150, 90, 30, 0.42);
+}
+
+/* falling confetti */
+.sd-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sd-confetti span {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  opacity: 0;
+  animation: sd-fall linear infinite;
+}
+@keyframes sd-fall {
+  0%   { opacity: 0;   transform: translateY(0) rotate(0); }
+  15%  { opacity: 0.9; }
+  100% { opacity: 0;   transform: translateY(460px) rotate(300deg); }
+}
+@keyframes sd-pop {
+  from { opacity: 0; transform: scale(0.7) translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes sd-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scratch-instruction,
+  .scratch-reveal.is-revealed .reveal-date,
+  .sd-popup,
+  .sd-popup-overlay,
+  .sd-confetti span {
+    animation: none;
+  }
+}
