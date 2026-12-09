@@ -1,0 +1,229 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:wght@400;500;600&display=swap");
+
+/* Same peach palette as the other pages. No background image. */
+.location-section {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(3.5rem, 9vh, 6rem) 1rem clamp(4rem, 10vh, 6rem);
+  box-sizing: border-box;
+  color: #8a4a1f;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  background: radial-gradient(
+    ellipse 75% 70% at 50% 50%,
+    #feeedf 0%,
+    #fbe3d0 45%,
+    #f5d8c0 80%,
+    #f2d1b7 100%
+  );
+}
+.location-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 22% 20%, rgba(255, 255, 255, 0.2), transparent 36%),
+    radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.16), transparent 40%);
+  pointer-events: none;
+}
+.location-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- heading ---------- */
+.location-section .section-title {
+  margin: 0;
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: clamp(2.8rem, 12vw, 4.8rem);
+  line-height: 1.15;
+  background: linear-gradient(180deg, #a9561f 0%, #8a4a1f 55%, #b7783a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.location-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  width: min(60%, 300px);
+  margin: 0.3rem 0 clamp(1.6rem, 5vh, 2.6rem);
+  color: #b8742f;
+}
+.location-divider i {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d9a15a);
+}
+.location-divider i:last-child {
+  background: linear-gradient(270deg, transparent, #d9a15a);
+}
+.location-divider b {
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+/* ---------- cards ---------- */
+.location-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.8rem, 8vh, 3.6rem);
+  width: min(100%, 880px);
+}
+.location-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 0.85fr 1.25fr;
+  align-items: center;
+  gap: clamp(0.8rem, 2.5vw, 1.6rem);
+  padding: clamp(0.8rem, 2.6vw, 1.3rem) clamp(0.8rem, 2.6vw, 1.3rem)
+    clamp(2.2rem, 5vw, 2.8rem);
+  text-align: left;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(236, 200, 170, 0.9);
+  box-shadow:
+    0 16px 36px rgba(160, 100, 60, 0.18),
+    0 0 0 6px rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.location-card,
+.location-card * {
+  box-sizing: border-box;
+}
+
+/* photo */
+.loc-photo {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(236, 200, 170, 0.9);
+  background: #fbe3d0;
+}
+.loc-photo img,
+.loc-illus {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* text */
+.loc-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+.loc-pin {
+  width: clamp(26px, 6vw, 34px);
+  aspect-ratio: 1;
+  color: #d4452f;
+}
+.loc-pin svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.loc-label {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(0.6rem, 1.8vw, 0.78rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b8742f;
+}
+.loc-info h3 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1rem, 2.8vw, 1.45rem);
+  line-height: 1.35;
+  color: #6f3a16;
+}
+
+/* map */
+.loc-map {
+  display: block;
+  aspect-ratio: 4 / 3.4;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(236, 200, 170, 0.9);
+  box-shadow: 0 6px 16px rgba(160, 100, 60, 0.15);
+  background: #f5e6d6;
+}
+.loc-map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  pointer-events: none; /* tap the map = open Google Maps (no scroll trap on phones) */
+}
+
+/* Get Directions button on the bottom edge */
+.loc-button {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem clamp(1.4rem, 5vw, 2.4rem);
+  white-space: nowrap;
+  text-decoration: none;
+  border-radius: 999px;
+  border: 1.5px solid rgba(184, 116, 47, 0.55);
+  background: linear-gradient(180deg, #fffaf4, #fbe9da);
+  color: #8a4a1f;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(0.9rem, 3.2vw, 1.15rem);
+  box-shadow: 0 10px 24px rgba(160, 100, 60, 0.22);
+  transition: box-shadow 0.25s, translate 0.25s;
+}
+.loc-button:hover {
+  translate: 0 -2px;
+  box-shadow: 0 14px 28px rgba(160, 100, 60, 0.3);
+}
+.loc-button-icon {
+  width: 1.3em;
+  height: 1.3em;
+  color: #b8742f;
+}
+.loc-button-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- phones: stack photo / text / map ---------- */
+@media (max-width: 640px) {
+  .location-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-bottom: 2.6rem;
+  }
+  .loc-photo {
+    aspect-ratio: 16 / 10;
+  }
+  .loc-info {
+    align-items: center;
+  }
+  .loc-info h3 br {
+    display: none;
+  }
+  .loc-map {
+    aspect-ratio: 4 / 3;
+  }
+}

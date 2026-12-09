@@ -1,0 +1,151 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:wght@400;500;600&display=swap");
+
+/* Flower artwork (bottom flowers). Peach gradient is the fallback colour.
+     mobile  : public/images/final-bg.png
+     desktop : public/images/final-bg-desktop.png                         */
+.final-section {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(3rem, 8vh, 5rem) 1.25rem clamp(6rem, 20vh, 11rem);
+  box-sizing: border-box;
+  color: #8a4a1f;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  background:
+    url("/images/final-bg.png") center bottom / cover no-repeat,
+    radial-gradient(
+      ellipse 75% 70% at 50% 50%,
+      #feeedf 0%,
+      #fbe3d0 45%,
+      #f5d8c0 80%,
+      #f2d1b7 100%
+    );
+}
+
+/* laptop / desktop artwork */
+@media (min-width: 768px) and (orientation: landscape) {
+  .final-section {
+    padding-bottom: clamp(5rem, 16vh, 9rem);
+    background:
+      url("/images/final-bg-desktop.png") center bottom / cover no-repeat,
+      radial-gradient(
+        ellipse 75% 70% at 50% 50%,
+        #feeedf 0%,
+        #fbe3d0 45%,
+        #f5d8c0 80%,
+        #f2d1b7 100%
+      );
+  }
+}
+
+.final-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- text ---------- */
+.final-section .script-title {
+  margin: 0;
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: clamp(3.2rem, 14vw, 5.6rem);
+  line-height: 1.15;
+  background: linear-gradient(180deg, #a9561f 0%, #8a4a1f 55%, #b7783a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.final-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  width: min(60%, 280px);
+  margin: 0.3rem 0 1.2rem;
+  color: #b8742f;
+}
+.final-divider i {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d9a15a);
+}
+.final-divider i:last-child {
+  background: linear-gradient(270deg, transparent, #d9a15a);
+}
+.final-divider b {
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.final-message {
+  margin: 0 0 1.4rem;
+  max-width: 24ch;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1rem, 3.8vw, 1.45rem);
+  line-height: 1.6;
+  color: #6f3a16;
+}
+.final-withlove {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1rem, 3.8vw, 1.4rem);
+  color: #6f3a16;
+}
+.final-names {
+  margin: 0.1rem 0 0.4rem;
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 10vw, 3.8rem);
+  line-height: 1.2;
+  color: #a9561f;
+}
+.final-rings {
+  width: clamp(38px, 10vw, 52px);
+  aspect-ratio: 1;
+  margin-bottom: 1.2rem;
+  color: #b8742f;
+  filter: drop-shadow(0 4px 6px rgba(160, 100, 60, 0.22));
+}
+.final-rings svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- share button ---------- */
+.final-button {
+  display: inline-block;
+  padding: 0.75rem clamp(1.6rem, 6vw, 2.6rem);
+  text-decoration: none;
+  border-radius: 999px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(0.95rem, 3.4vw, 1.15rem);
+  color: #fff8f0;
+  background: linear-gradient(135deg, #c98a43, #a8601f);
+  box-shadow: 0 10px 24px rgba(150, 90, 30, 0.35);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.final-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(150, 90, 30, 0.42);
+}
+
+.final-section .copyright {
+  margin: 1.4rem 0 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(0.72rem, 2.6vw, 0.9rem);
+  letter-spacing: 0.04em;
+  color: #8a4a1f;
+  opacity: 0.85;
+}
