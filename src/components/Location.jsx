@@ -11,7 +11,7 @@ const LOCATIONS = [
     name: "Puthukudi Church,",
     city: "Nagercoil",
     query: "Puthukudi Church Nagercoil",
-    photo: "",
+    photo: "/images/church.jpg",
     kind: "church",
   },
   {
@@ -20,7 +20,7 @@ const LOCATIONS = [
     name: "Abrayan Mahal,",
     city: "Nagercoil",
     query: "Abrayan Mahal Nagercoil",
-    photo: "",
+    photo: "/images/mrg_hall.jpg",
     kind: "hall",
   },
 ];
