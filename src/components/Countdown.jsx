@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./Countdown.css";
+import FloatingDecor from "./FloatingDecor";
 
 /* ---- edit your date here ---- */
 const WEDDING_DATE = new Date("2027-05-26T09:30:00");
@@ -88,6 +89,7 @@ function Countdown() {
 
   return (
     <section className="section-padding countdown-section">
+      <FloatingDecor seed={2} />
       <p className="small-heading">COUNTING EVERY MOMENT</p>
 
       <h2 className="section-title">The Big Day Is Coming!</h2>

@@ -1,4 +1,5 @@
 import "./Location.css";
+import FloatingDecor from "./FloatingDecor";
 
 /* ---- edit your venues here ----
    photo: put a picture in public/images/ and write its path,
@@ -77,6 +78,7 @@ function Illustration({ kind }) {
 function Location() {
   return (
     <section id="location" className="section-padding location-section">
+      <FloatingDecor seed={4} />
       <h2 className="section-title">Venue Location</h2>
 
       <div className="location-divider" aria-hidden="true">

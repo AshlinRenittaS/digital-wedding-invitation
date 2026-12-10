@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import "./ScratchDate.css";
+import FloatingDecor from "./FloatingDecor";
 
 /* ---- edit your details here ---- */
 const DATE = {
@@ -170,6 +171,7 @@ function ScratchDate() {
 
   return (
     <section id="scratch-date" className="section-padding scratch-section">
+      <FloatingDecor seed={1} />
       <p className="small-heading">A LITTLE SURPRISE FOR YOU</p>
 
       <h2 className="section-title">Discover Our Special Day</h2>

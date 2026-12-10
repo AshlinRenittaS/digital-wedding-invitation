@@ -1,0 +1,82 @@
+/* Sits behind the page content. The doubled class beats the pages'
+   ".section > *" rules that would otherwise change its position. */
+.fd.fd-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* soft golden glow (bokeh) */
+.fd-glow {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 236, 190, 0.7) 0%,
+    rgba(255, 236, 190, 0) 70%
+  );
+  animation: fd-drift var(--dur) ease-in-out var(--delay) infinite alternate;
+}
+@keyframes fd-drift {
+  from { transform: translate(0, 0);       opacity: 0.45; }
+  to   { transform: translate(18px, -26px); opacity: 0.95; }
+}
+
+/* twinkling gold sparkle */
+.fd-sparkle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8e0 0%, #ffd98a 45%, transparent 72%);
+  box-shadow: 0 0 12px 3px rgba(255, 210, 120, 0.65);
+  opacity: 0;
+  animation: fd-twinkle var(--dur) ease-in-out var(--delay) infinite;
+}
+@keyframes fd-twinkle {
+  0%, 100% { opacity: 0;    transform: scale(0.4) translateY(0); }
+  50%      { opacity: 0.95; transform: scale(1) translateY(-10px); }
+}
+
+/* falling petal: outer span falls, inner <i> sways and spins */
+.fd-petal {
+  position: absolute;
+  top: -6%;
+  animation: fd-fall var(--dur) linear var(--delay) infinite;
+}
+.fd-petal i {
+  display: block;
+  width: var(--size);
+  height: calc(var(--size) * 1.25);
+  border-radius: 150% 0 150% 0;
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+  box-shadow: inset 0 0 4px rgba(255, 255, 255, 0.55);
+  opacity: 0.85;
+  animation: fd-sway var(--sway) ease-in-out infinite alternate;
+}
+@keyframes fd-fall {
+  from { transform: translateY(0); }
+  to   { transform: translateY(118vh); }
+}
+@keyframes fd-sway {
+  from { transform: translateX(-18px) rotate(-30deg); }
+  to   { transform: translateX(22px)  rotate(50deg); }
+}
+
+/* phones: fewer items, lighter on the battery */
+@media (max-width: 640px) {
+  .fd-more {
+    display: none;
+  }
+}
+
+/* people who prefer no motion: still sparkles, nothing moving */
+@media (prefers-reduced-motion: reduce) {
+  .fd-petal { display: none; }
+  .fd-glow,
+  .fd-sparkle {
+    animation: none;
+  }
+  .fd-sparkle { opacity: 0.6; }
+  .fd-glow { opacity: 0.6; }
+}

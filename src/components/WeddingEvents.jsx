@@ -1,4 +1,5 @@
 import "./WeddingEvents.css";
+import FloatingDecor from "./FloatingDecor";
 
 /* ---- edit your events here ---- */
 const EVENTS = [
@@ -86,6 +87,7 @@ function saveToCalendar() {
 function WeddingEvents() {
   return (
     <section id="events" className="section-padding events-section">
+      <FloatingDecor seed={3} />
       <h2 className="section-title">Wedding Events</h2>
 
       <div className="events-divider" aria-hidden="true">
